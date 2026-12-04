@@ -7,18 +7,18 @@
 :root{--bg:#05070f;--glass:rgba(17,24,39,.72);--border:rgba(255,255,255,.14);--primary:#f59e0b;--secondary:#fbbf24;--text:#f8fafc;--muted:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(circle at 15% 15%,rgba(245,158,11,0.22),transparent 45%),radial-gradient(circle at 85% 20%,rgba(251,191,36,0.18),transparent 45%),var(--bg);color:var(--text);line-height:1.65;padding:18px 5% 100px}
+body{background:radial-gradient(circle at 15% 15%,rgba(245,158,11,0.22),transparent 45%),radial-gradient(circle at 85% 20%,rgba(251,191,36,0.18),transparent 45%),var(--bg);color:var(--text);line-height:1.65;padding:18px 5% 60px}
 .wrap{max-width:1140px;margin:0 auto}
-header{position:sticky;top:14px;z-index:500;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(10,14,26,.82);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;margin-bottom:36px}
+header{position:sticky;top:14px;z-index:500;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(10,14,26,.82);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;margin-bottom:36px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .brand{font-weight:800;font-size:1.05rem;color:var(--primary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 nav{display:flex;align-items:center;gap:4px}
-.nlink{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;padding:7px 12px;border-radius:9px;transition:background .2s,color .2s}
-.nlink:hover,.nlink.active{color:var(--primary);background:rgba(255,255,255,.09)}
+.nlink{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;padding:7px 12px;border-radius:9px;transition:background .25s,color .25s,box-shadow .25s}
+.nlink:hover,.nlink.active{color:var(--primary);background:rgba(255,255,255,.09);box-shadow:0 0 16px rgba(255,255,255,.08)}
 .mbtn{display:none;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:9px;font-size:1.1rem;cursor:pointer}
-.btn{display:inline-block;padding:11px 22px;border-radius:11px;background:var(--primary);color:#05070f;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:transform .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn{display:inline-block;padding:11px 22px;border-radius:11px;background:var(--primary);color:#05070f;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .25s ease,filter .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .hero{text-align:center;margin-bottom:54px}
-.badge{display:inline-block;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--secondary);font-size:.82rem;font-weight:700;margin-bottom:12px}
+.badge{display:inline-block;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--secondary);font-size:.82rem;font-weight:700;margin-bottom:12px;border:1px solid rgba(255,255,255,.1)}
 h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin-bottom:14px;line-height:1.15}
 .lead{max-width:680px;margin:0 auto 24px;color:var(--muted)}
 .hero img{width:100%;max-height:430px;object-fit:cover;border-radius:22px;margin-top:28px;border:1px solid var(--border);box-shadow:0 28px 60px rgba(0,0,0,.6)}
@@ -29,8 +29,9 @@ h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin-bottom:14px;line-height:1.15}
 .stat strong{display:block;font-size:1.65rem;color:var(--primary)}
 .stat span{color:var(--muted);font-size:.86rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:22px}
-.card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
-.card:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .35s ease,box-shadow .45s ease,border-color .45s ease}
+.card:hover{transform:translateY(-8px) scale(1.015)}
+.featured-glow{border-color:var(--primary)}
 .card img{width:100%;height:190px;object-fit:cover}
 .cb{padding:22px}
 .cb h3{margin-bottom:8px;color:var(--primary)}
@@ -43,8 +44,8 @@ h1{font-size:clamp(1.85rem,4.2vw,3.1rem);margin-bottom:14px;line-height:1.15}
 .faq p{color:var(--muted);margin-top:10px;font-size:.94rem}
 .inp{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);font-size:.95rem}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem;text-align:center}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
+.glow-lazy{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,box-shadow .8s ease,border-color .8s ease}
+.glow-lazy.lit{opacity:1;transform:translateY(0);border-color:rgba(255,255,255,.28);box-shadow:0 0 28px rgba(255,255,255,.09),0 18px 42px rgba(0,0,0,.48)}
 @media(max-width:860px){
   .mbtn{display:block}
   nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:rgba(10,14,26,.97);border:1px solid var(--border);border-radius:14px;padding:12px}
@@ -59,41 +60,47 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);color
   <a class="brand" href="index.html">Elysian Luxury Interiors & Architecture</a>
   <nav id="mnav"><a href="index.html" class="nlink">Home</a><a href="services.html" class="nlink">Services</a><a href="process.html" class="nlink">Process</a><a href="reviews.html" class="nlink active">Reviews</a><a href="about.html" class="nlink">About</a><a href="contact.html" class="nlink">Contact</a></nav>
   <a class="btn hcta" href="https://wa.me/919839044556" target="_blank">Book Now</a>
-  <button class="mbtn" onclick="document.getElementById('mnav').classList.toggle('open')">☰</button>
+  <button class="mbtn" onclick="document.getElementById('mnav').classList.toggle('open')">&#9776;</button>
 </header>
-<section class="hero reveal show">
-  <div class="badge">4.9 ★ (216+ Reviews) • Vibhuti Khand, Gomti Nagar, Lucknow</div>
+<section class="hero glow-lazy lit">
+  <div class="badge">4.9 &#9733; (216+ Reviews) &bull; Vibhuti Khand, Gomti Nagar, Lucknow</div>
   <h1>Rated 4.9 Stars by 216+ Clients</h1>
   <p class="lead">Verified client stories and feedback for Elysian Luxury Interiors & Architecture.</p>
   <a class="btn" href="https://wa.me/919839044556" target="_blank">Connect on WhatsApp</a>
   <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" alt="Elysian Luxury Interiors & Architecture"/>
 </section>
 
-    <section class="stats reveal">
-      <div class="stat"><strong>4.9/5.0</strong><span>Average Score</span></div>
-      <div class="stat"><strong>216+</strong><span>Verified Reviews</span></div>
-      <div class="stat"><strong>98%</strong><span>Would Recommend</span></div>
+    <section class="stats glow-lazy">
+      <div class="stat glow-lazy"><strong>4.9/5.0</strong><span>Average Score</span></div>
+      <div class="stat glow-lazy"><strong>216+</strong><span>Verified Reviews</span></div>
+      <div class="stat glow-lazy"><strong>98%</strong><span>Would Recommend</span></div>
     </section>
-    <section class="sec reveal">
+    <section class="sec glow-lazy">
       <h2 class="stitle">What Clients Say</h2>
       <div class="grid">
-        <div class="card reveal"><div class="cb"><p style="color:var(--primary);font-weight:700">★★★★★</p><h3>"Truly Seamless Experience"</h3><p>The team understood our vision beautifully and transformed our home with thoughtful details, elegant finishes, and a wonderfully smooth experience.</p></div></div>
-        <div class="card reveal"><div class="cb"><p style="color:var(--primary);font-weight:700">★★★★★</p><h3>"Transparent & Professional"</h3><p>Clear communication from the very first call. Delivered exactly what was promised with zero stress.</p></div></div>
-        <div class="card reveal"><div class="cb"><p style="color:var(--primary);font-weight:700">★★★★★</p><h3>"Best in Vibhuti Khand, Gomti N"</h3><p>Attention to detail and polite staff set Elysian Luxury Interiors & Architecture apart from everyone else we tried.</p></div></div>
+        <div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Truly Seamless Experience&rdquo;</h3><p>The team understood our vision beautifully and transformed our home with thoughtful details, elegant finishes, and a wonderfully smooth experience.</p></div></div>
+        <div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Transparent &amp; Professional&rdquo;</h3><p>Clear communication from the very first call. Delivered exactly what was promised with zero stress.</p></div></div>
+        <div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Best in Vibhuti Khand, Gomti N&rdquo;</h3><p>Attention to detail and polite staff set Elysian Luxury Interiors & Architecture apart from everyone else we tried.</p></div></div>
       </div>
     </section>
-    <section class="box reveal">
+    <section class="box glow-lazy">
       <h2>Ready to Experience 4.9-Star Service Yourself?</h2>
       <p style="color:var(--muted);margin:12px 0 22px">Join 216+ satisfied clients who trust Elysian Luxury Interiors & Architecture.</p>
       <a class="btn" href="https://wa.me/919839044556" target="_blank">Book Your Visit Now</a>
     </section>
 <footer>Concept Preview Designed for Elysian Luxury Interiors & Architecture by Nexa Finds</footer>
 </div>
-<div style="position:fixed;inset:0;pointer-events:none;z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0.12;transform:rotate(-28deg);font-size:clamp(1.6rem,4vw,3rem);font-weight:900;letter-spacing:4px;color:#fff;text-align:center">PREVIEW BY NEXA FINDS</div>
-<div style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(5,7,15,0.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.2);padding:12px 16px;text-align:center;font-size:0.88rem;color:#f8fafc">🔒 <b>Concept Preview by Nexa Finds</b> — Reply to our email to unlock &amp; publish live for <b>Rs. 7,999</b></div>
+<div style="position:fixed;inset:0;pointer-events:none;z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0.13;transform:rotate(-28deg);font-size:clamp(1.6rem,4vw,3rem);font-weight:900;letter-spacing:4px;color:#fff;text-align:center">PREVIEW BY NEXA FINDS</div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const glowObs=new IntersectionObserver((entries)=>{
+  entries.forEach((entry,idx)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>entry.target.classList.add('lit'), idx*80);
+      glowObs.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.glow-lazy').forEach(el=>glowObs.observe(el));
 </script>
 </body>
 </html>
