@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Velvet & Glass Studio</title>
+  <style>
+  :root {
+    --bg: #05070f;
+    --glass: rgba(17, 24, 39, 0.58);
+    --glass-strong: rgba(15, 23, 42, 0.82);
+    --border: rgba(255, 255, 255, 0.14);
+    --cyan: #22d3ee;
+    --violet: #c084fc;
+    --gold: #facc15;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); scroll-behavior: smooth; line-height: 1.6; }
+
+  /* Parallax background layers */
+  .parallax-layer { position: fixed; border-radius: 50%; pointer-events: none; z-index: -1; will-change: transform; }
+  .layer-back { width: min(520px, 85vw); height: min(520px, 85vw); top: -120px; left: -110px; background: radial-gradient(circle, rgba(34,211,238,0.22), transparent 70%); filter: blur(45px); }
+  .layer-mid { width: min(460px, 78vw); height: min(460px, 78vw); top: 28%; right: -100px; background: radial-gradient(circle, rgba(192,132,252,0.20), transparent 70%); filter: blur(50px); }
+  .layer-front { width: min(360px, 65vw); height: min(360px, 65vw); bottom: -80px; left: 18%; background: radial-gradient(circle, rgba(250,204,21,0.12), transparent 70%); filter: blur(55px); }
+
+  .preview-pill {
+    position: fixed; bottom: 14px; right: 14px; z-index: 950;
+    background: var(--glass-strong); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(34, 211, 238, 0.45); box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+    color: var(--cyan); padding: 7px 14px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    max-width: calc(100vw - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Header + Hamburger Drawer */
+  header {
+    position: sticky; top: 0; z-index: 500;
+    background: rgba(5, 7, 15, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border); padding: 14px 6%;
+  }
+  .nav-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-size: clamp(1.05rem, 2.3vw, 1.35rem); font-weight: 800; color: #fff; text-decoration: none; text-shadow: 0 0 14px rgba(34,211,238,0.4); max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .desktop-nav { display: flex; align-items: center; gap: 6px; }
+  .desktop-nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; transition: 0.2s ease; }
+  .desktop-nav a:hover, .desktop-nav a.active { color: var(--cyan); background: rgba(34,211,238,0.12); box-shadow: inset 0 0 12px rgba(34,211,238,0.2); }
+  .desktop-nav a.cta-link { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #05070f; font-weight: 800; margin-left: 4px; box-shadow: 0 0 16px rgba(34,211,238,0.35); }
+
+  .hamburger {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    width: 42px; height: 42px; border-radius: 12px; cursor: pointer;
+    background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(12px);
+  }
+  .hamburger span { display: block; width: 20px; height: 2px; margin: 0 auto; background: var(--cyan); border-radius: 2px; transition: 0.25s ease; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-drawer {
+    display: none; flex-direction: column; gap: 6px; padding: 14px 6% 20px;
+    background: rgba(8, 12, 24, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-drawer.open { display: flex; animation: slideDown 0.25s ease; }
+  .mobile-drawer a { color: var(--text); text-decoration: none; font-weight: 600; padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+  .mobile-drawer a.active, .mobile-drawer a:hover { color: var(--cyan); border-color: rgba(34,211,238,0.4); }
+
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes loadRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .on-load { opacity: 0; animation: loadRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .delay-1 { animation-delay: 0.12s; }
+  .delay-2 { animation-delay: 0.24s; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 52px 6%; }
+  .hero { text-align: center; padding: 32px 0 46px; }
+  .badge-glow {
+    display: inline-block; padding: 7px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    color: var(--gold); background: rgba(250,204,21,0.09); border: 1px solid rgba(250,204,21,0.45);
+    box-shadow: 0 0 16px rgba(250,204,21,0.18); margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(1.85rem, 4.8vw, 3.7rem); font-weight: 800; line-height: 1.14; margin-bottom: 16px; }
+  .glow-cyan { color: var(--cyan); text-shadow: 0 0 22px rgba(34,211,238,0.45); }
+  .glow-violet { color: var(--violet); text-shadow: 0 0 18px rgba(192,132,252,0.4); }
+  .lead { max-width: 680px; margin: 0 auto 26px; color: #cbd5e1; font-size: clamp(1rem, 2.1vw, 1.14rem); }
+
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .chip { padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; background: var(--glass); backdrop-filter: blur(12px); border: 1px solid rgba(192,132,252,0.38); color: #f3e8ff; box-shadow: 0 0 14px rgba(192,132,252,0.14); }
+
+  .actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; max-width: 540px; margin: 0 auto; }
+  .btn-primary, .btn-glass { flex: 1 1 210px; padding: 14px 24px; border-radius: 14px; font-weight: 800; text-decoration: none; text-align: center; transition: 0.25s ease; }
+  .btn-primary { background: var(--cyan); color: #05070f; box-shadow: 0 0 22px rgba(34,211,238,0.45); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(34,211,238,0.72); }
+  .btn-glass { background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; border: 1px solid rgba(192,132,252,0.45); }
+  .btn-glass:hover { border-color: var(--violet); box-shadow: 0 0 18px rgba(192,132,252,0.3); }
+
+  .sec-head { margin-bottom: 26px; }
+  .sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 800; margin-bottom: 6px; }
+  .sec-head p { color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .glass-card {
+    background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: 22px; padding: 28px 22px;
+    box-shadow: 0 16px 38px rgba(0,0,0,0.38);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+  .glass-card:hover { transform: translateY(-6px); border-color: rgba(34,211,238,0.55); box-shadow: 0 18px 42px rgba(0,0,0,0.5), 0 0 22px rgba(34,211,238,0.18); }
+  .card-tag { font-size: 0.8rem; font-weight: 800; color: var(--violet); text-shadow: 0 0 10px rgba(192,132,252,0.45); margin-bottom: 10px; }
+  .glass-card h3 { font-size: 1.22rem; margin-bottom: 10px; }
+  .glass-card p { color: var(--muted); font-size: 0.95rem; }
+
+  .glass-quote {
+    margin-top: 36px; padding: 30px; border-radius: 22px; text-align: center;
+    background: linear-gradient(135deg, rgba(34,211,238,0.10), rgba(192,132,252,0.10));
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34,211,238,0.32); box-shadow: 0 0 24px rgba(34,211,238,0.14);
+  }
+  .glass-quote p { font-size: clamp(1.05rem, 2.2vw, 1.24rem); font-style: italic; margin-bottom: 10px; }
+  .glass-quote span { color: var(--gold); font-weight: 700; font-size: 0.92rem; }
+
+  .page-bar { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .page-bar a { color: var(--cyan); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 12px; background: var(--glass); border: 1px solid rgba(34,211,238,0.32); }
+  .page-bar a:hover { background: rgba(34,211,238,0.14); }
+
+  /* Scroll reveal */
+  .scroll-anim { opacity: 0; transform: translateY(30px) scale(0.985); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+  .scroll-anim.in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 6% 80px; margin-top: 48px; background: rgba(5,7,15,0.65); backdrop-filter: blur(12px); color: var(--muted); font-size: 0.88rem; }
+  .foot-grid { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .foot-links a { color: #cbd5e1; text-decoration: none; }
+  .foot-links a:hover { color: var(--cyan); }
+
+  @media (max-width: 780px) {
+    .desktop-nav { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 560px) {
+    .btn-primary, .btn-glass { width: 100%; flex: none; }
+    .preview-pill { left: 14px; right: 14px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="parallax-layer layer-back"></div>
+  <div class="parallax-layer layer-mid"></div>
+  <div class="parallax-layer layer-front"></div>
+  <div class="preview-pill">CONCEPT PREVIEW - VELVET & GLASS STUDIO</div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Velvet & Glass Studio</a>
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="cta-link">Contact</a>
+      </nav>
+      <button class="hamburger" id="burgerBtn" aria-label="Toggle Menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+    <section id="contact-details" class="sec-head on-load">
+      <div class="badge-glow">CONTACT</div>
+      <h1>Get in Touch With <span class="glow-cyan">Velvet & Glass Studio</span></h1>
+      <p>Visit the location or connect directly using the links below.</p>
+    </section>
+    <section class="grid">
+      <div class="glass-card scroll-anim">
+        <div class="card-tag">LOCATION</div>
+        <h3>Address</h3>
+        <p>Gomti Nagar, Lucknow, UP</p>
+      </div>
+      <div class="glass-card scroll-anim">
+        <div class="card-tag">DIRECT LINE</div>
+        <h3>Call or WhatsApp</h3>
+        <p style="margin-bottom:14px">Contact: +91-9839000000</p>
+        <div class="actions" style="justify-content:flex-start">
+          <a class="btn-primary" href="https://wa.me/919839000000" target="_blank">WhatsApp</a>
+          <a class="btn-glass" href="tel:+91-9839000000">Call</a>
+        </div>
+      </div>
+    </section>
+    <div class="page-bar scroll-anim">
+      <a href="index.html"><- Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+    </div>
+    
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <strong style="color:#fff">Velvet & Glass Studio</strong><br />
+        <span>Gomti Nagar, Lucknow, UP - +91-9839000000</span>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  const burger = document.getElementById('burgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  if (burger && drawer) {
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      drawer.classList.toggle('open');
+    });
+  }
+
+  const bLayer = document.querySelector('.layer-back');
+  const mLayer = document.querySelector('.layer-mid');
+  const fLayer = document.querySelector('.layer-front');
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (bLayer) bLayer.style.transform = `translate3d(0, ${sy * 0.16}px, 0)`;
+    if (mLayer) mLayer.style.transform = `translate3d(0, ${-sy * 0.22}px, 0)`;
+    if (fLayer) fLayer.style.transform = `translate3d(0, ${sy * 0.12}px, 0)`;
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.scroll-anim').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
