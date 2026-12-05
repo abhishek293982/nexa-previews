@@ -3,50 +3,51 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Aura Aesthetic & Dental Clinic | Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05070f;--glass:rgba(17,24,39,.74);--border:rgba(255,255,255,.16);--primary:#10b981;--secondary:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+:root{--bg:#05070f;--glass:rgba(17,24,39,.74);--border:rgba(255,255,255,.16);--primary:#22D3EE;--secondary:#A855F7;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',-apple-system,sans-serif}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(circle at 15% 15%,#10b98133,transparent 45%),radial-gradient(circle at 85% 20%,#38bdf82b,transparent 45%),var(--bg);color:var(--text);line-height:1.65;padding:18px 5% 60px;overflow-x:hidden}
+body{background:radial-gradient(circle at 15% 15%,#22D3EE33,transparent 45%),radial-gradient(circle at 85% 20%,#A855F72b,transparent 45%),var(--bg);color:var(--text);line-height:1.65;padding:18px 5% 60px;overflow-x:hidden}
 .wrap{max-width:1140px;margin:0 auto}
-header{position:sticky;top:14px;z-index:500;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(10,14,26,.84);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;margin-bottom:36px;box-shadow:0 0 28px #10b98122,0 10px 30px rgba(0,0,0,.35)}
+header{position:sticky;top:14px;z-index:500;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(10,14,26,.84);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;margin-bottom:36px;box-shadow:0 0 28px #22D3EE22,0 10px 30px rgba(0,0,0,.35)}
 .brand{font-weight:800;font-size:1.05rem;color:var(--primary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
 nav{display:flex;align-items:center;gap:4px}
 .nlink{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;padding:7px 12px;border-radius:9px;transition:background .25s,color .25s,box-shadow .25s}
-.nlink:hover,.nlink.active{color:var(--primary);background:rgba(255,255,255,.09);box-shadow:0 0 18px #10b98133}
+.nlink:hover,.nlink.active{color:var(--primary);background:rgba(255,255,255,.09);box-shadow:0 0 18px #22D3EE33}
 .mbtn{display:none;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:9px;font-size:1.1rem;cursor:pointer}
-.btn{display:inline-block;padding:12px 24px;border-radius:12px;background:var(--primary);color:#05070f;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;box-shadow:0 0 24px #10b98155;transition:transform .25s ease,filter .25s ease,box-shadow .25s ease}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 34px #10b98188}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;background:var(--primary);color:#05070f;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;box-shadow:0 0 24px #22D3EE55;transition:transform .25s ease,filter .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 34px #22D3EE88}
 .hero{text-align:center;margin-bottom:64px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;text-align:left}
-.hero-3d-wrap{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #10b98155;border-radius:26px;padding:12px;box-shadow:0 0 42px #10b9812a}
-.badge{display:inline-block;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--secondary);font-size:.82rem;font-weight:700;margin-bottom:12px;border:1px solid #38bdf844}
-h1{font-size:clamp(1.9rem,4vw,3.1rem);margin-bottom:14px;line-height:1.14}
+.hero-3d-wrap{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #22D3EE55;border-radius:26px;padding:12px;box-shadow:0 0 42px #22D3EE2a}
+.badge{display:inline-block;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--secondary);font-size:.82rem;font-weight:700;margin-bottom:12px;border:1px solid #A855F744}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;font-weight:800;letter-spacing:-0.02em}h1{font-size:clamp(2.1rem,4.3vw,3.35rem);margin-bottom:16px;line-height:1.1;background:linear-gradient(135deg,#ffffff 30%,var(--primary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .lead{max-width:680px;margin:0 auto 24px;color:var(--muted)}
-.hero img{width:100%;max-height:430px;object-fit:cover;border-radius:22px;margin-top:28px;border:1px solid #10b98144;box-shadow:0 0 38px #10b98122,0 28px 60px rgba(0,0,0,.6)}
+.hero img{width:100%;max-height:430px;object-fit:cover;border-radius:22px;margin-top:28px;border:1px solid #22D3EE44;box-shadow:0 0 38px #22D3EE22,0 28px 60px rgba(0,0,0,.6)}
 .sec{margin:76px 0}
 .stitle{text-align:center;font-size:clamp(1.45rem,3vw,2.15rem);margin-bottom:32px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin:48px 0}
-.stat{background:var(--glass);backdrop-filter:blur(16px);border:1px solid #10b98144;border-radius:18px;padding:24px;text-align:center;box-shadow:0 0 26px #10b9811a}
+.stat{background:var(--glass);backdrop-filter:blur(16px);border:1px solid #22D3EE44;border-radius:18px;padding:24px;text-align:center;box-shadow:0 0 26px #22D3EE1a}
 .stat strong{display:block;font-size:1.75rem;color:var(--primary)}
 .stat span{color:var(--muted);font-size:.86rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:24px}
 .card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:transform .35s ease,box-shadow .45s ease,border-color .45s ease}
-.card:hover{transform:translateY(-8px) scale(1.015);border-color:#10b98188;box-shadow:0 0 36px #10b98138,0 22px 46px rgba(0,0,0,.55)}
+.card:hover{transform:translateY(-8px) scale(1.015);border-color:#22D3EE88;box-shadow:0 0 36px #22D3EE38,0 22px 46px rgba(0,0,0,.55)}
 .card img{width:100%;height:200px;object-fit:cover}
 .cb{padding:24px}
 .cb h3{margin-bottom:8px;color:var(--primary)}
 .cb p{color:var(--muted);font-size:.94rem}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px;align-items:center}
-.simg{width:100%;height:350px;object-fit:cover;border-radius:22px;border:1px solid #10b98144;box-shadow:0 0 32px #10b98122}
-.box{background:var(--glass);backdrop-filter:blur(16px);border:1px solid #10b98144;border-radius:22px;padding:36px;margin-top:36px;text-align:center;box-shadow:0 0 34px #10b9811f}
-.faq details{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:0 0 22px #10b98114}
+.simg{width:100%;height:350px;object-fit:cover;border-radius:22px;border:1px solid #22D3EE44;box-shadow:0 0 32px #22D3EE22}
+.box{background:var(--glass);backdrop-filter:blur(16px);border:1px solid #22D3EE44;border-radius:22px;padding:36px;margin-top:36px;text-align:center;box-shadow:0 0 34px #22D3EE1f}
+.faq details{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:0 0 22px #22D3EE14}
 .faq summary{font-weight:700;cursor:pointer;color:var(--primary)}
 .faq p{color:var(--muted);margin-top:10px;font-size:.94rem}
 .inp{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);font-size:.95rem}
 footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem;text-align:center}
 .glow-lazy{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease,box-shadow .8s ease,border-color .8s ease}
-.glow-lazy.lit{opacity:1;transform:translateY(0);border-color:#10b98155;box-shadow:0 0 30px #10b98124,0 18px 42px rgba(0,0,0,.48)}
+.glow-lazy.lit{opacity:1;transform:translateY(0);border-color:#22D3EE55;box-shadow:0 0 30px #22D3EE24,0 18px 42px rgba(0,0,0,.48)}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;text-align:center}
   .mbtn{display:block}
@@ -69,16 +70,14 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color
             <div class="hero-grid">
               <div class="hero-copy">
                 <div class="badge">4.9 &#9733; (340+ Reviews) &bull; Vibhuti Khand, Gomti Nagar, Lucknow</div>
-                <h1>Precision Excellence & Modern Care at Aura Aesthetic & Dental Clinic</h1>
-                <p class="lead" style="margin:0 0 24px">Trusted by 340+ clients with a 4.9-star rating at Vibhuti Khand, Gomti Nagar, Lucknow. Book priority consultations online.</p>
+                <h1>Where Brighter Smiles Meet Skin Confidence</h1>
+                <p class="lead" style="margin:0 0 24px">Discover thoughtful dental and skin care at Aura in Vibhuti Khand, Gomti Nagar, Lucknow, backed by a 4.9-star reputation across 340 reviews.</p>
                 <div style="display:flex;gap:12px;flex-wrap:wrap">
                   <a class="btn" href="https://wa.me/919839044210" target="_blank">Connect on WhatsApp</a>
                   <a class="btn" href="services.html" style="background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border)">Explore Services</a>
                 </div>
               </div>
-              <div class="hero-3d-wrap glow-lazy lit">
-                <div id="hero-3d-canvas" style="width:100%;height:380px"></div>
-              </div>
+              <div class="hero-3d-wrap glow-lazy lit" style="position:relative;padding:12px"><img class="parallax-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Aura Aesthetic & Dental Clinic" style="margin-top:0;height:400px;width:100%;object-fit:cover;border-radius:20px;display:block"/><div style="position:absolute;bottom:24px;left:24px;right:24px;background:rgba(5,7,15,0.88);backdrop-filter:blur(14px);border:1px solid #22D3EE66;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:.92rem;color:#fff">Aura Aesthetic & Dental Clinic</div><div style="font-size:.78rem;color:var(--muted)">Dental & Skin Clinic</div></div><span style="background:var(--primary);color:#05070f;font-weight:900;font-size:.8rem;padding:5px 11px;border-radius:999px">4.9 &#9733; Verified</span></div></div>
             </div>
 </section>
 
@@ -88,20 +87,20 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);color
       <div class="stat glow-lazy"><strong>100%</strong><span>Transparent Estimates</span></div>
       <div class="stat glow-lazy"><strong>15 Min</strong><span>Priority Response</span></div>
     </section>
-    <section class="sec glow-lazy"><h2 class="stitle">Signature Offerings</h2><div class="grid"><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80" alt="Priority Consultation"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Priority Consultation</h3><span class="badge" style="margin:0">₹999</span></div><p>Comprehensive 1-on-1 evaluation and tailored roadmap at Aura Aesthetic & Dental Clinic.</p></div></div><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Signature Core Program"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Signature Core Program</h3><span class="badge" style="margin:0">₹4,999</span></div><p>Complete end-to-end execution with modern equipment and dedicated specialist care.</p></div></div><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80" alt="Executive VIP Package"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Executive VIP Package</h3><span class="badge" style="margin:0">₹11,999</span></div><p>Fast-track scheduling, custom upgrades, and priority post-completion support.</p></div></div></div></section>
+    <section class="sec glow-lazy"><h2 class="stitle">Signature Offerings</h2><div class="grid"><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80" alt="Smile Consultation"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Smile Consultation</h3><span class="badge" style="margin:0">₹500</span></div><p>Discuss your smile goals with Aura’s dental team and explore suitable care options during a personal consultation in Gomti Nagar.</p></div></div><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80" alt="Skin Consultation"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Skin Consultation</h3><span class="badge" style="margin:0">₹500</span></div><p>Share your skin concerns with Aura’s clinic team and receive guidance toward a treatment plan suited to your needs.</p></div></div><div class="card glow-lazy"><img loading="lazy" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80" alt="Professional Teeth Cleaning"/><div class="cb"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Professional Teeth Cleaning</h3><span class="badge" style="margin:0">₹1,500</span></div><p>Refresh your smile with a professional cleaning designed to remove surface buildup and support a comfortable, confident dental-care routine.</p></div></div></div></section>
     <section class="sec split glow-lazy">
       <div>
         <span class="badge">Why Aura Aesthetic & Dental Clinic</span>
         <h2 style="margin:12px 0">Crafted Around Clarity, Comfort &amp; Results</h2>
-        <p style="color:var(--muted);margin-bottom:20px">Aura Aesthetic & Dental Clinic serves Vibhuti Khand, Gomti Nagar, Lucknow with uncompromising quality, transparent guidance, and modern standards built around lasting client satisfaction.</p>
+        <p style="color:var(--muted);margin-bottom:20px">In Vibhuti Khand, Gomti Nagar, Aura Aesthetic & Dental Clinic brings dental and skin care together under one roof. Its approach begins with listening: understanding each person’s concerns, explaining possible next steps, and making room for informed choices. With a 4.9-star reputation across 340 reviews, Aura serves Lucknow residents seeking attentive, considered clinic care.</p>
         <a class="btn" href="about.html">Explore Our Story</a>
       </div>
-      <img loading="lazy" class="simg glow-lazy parallax-img" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80" alt="Studio showcase"/>
+      <img loading="lazy" class="simg glow-lazy parallax-img" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="Studio showcase"/>
     </section>
     <section class="sec glow-lazy">
       <h2 class="stitle">Verified Client Feedback</h2>
       <div class="grid">
-        <div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Truly Seamless Experience&rdquo;</h3><p style="margin-bottom:10px">Zero waiting time and crystal-clear guidance at Aura Aesthetic & Dental Clinic. Easily the best in the area.</p><span class="badge" style="margin:0">Rohan Sharma</span></div></div><div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Transparent & Professional&rdquo;</h3><p style="margin-bottom:10px">Upfront pricing and polite specialists made the entire process effortless from day one.</p><span class="badge" style="margin:0">Priya Verma</span></div></div><div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Outstanding Results&rdquo;</h3><p style="margin-bottom:10px">Highly recommend Aura Aesthetic & Dental Clinic to anyone looking for reliable, modern service in Vibhuti Khand, Gomti N.</p><span class="badge" style="margin:0">Ankit Tiwari</span></div></div>
+        <div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;A Comfortable Clinic Visit&rdquo;</h3><p style="margin-bottom:10px">The team explained my dental concerns clearly, and the clinic felt welcoming throughout my appointment in Gomti Nagar.</p><span class="badge" style="margin:0">Aditi Srivastava</span></div></div><div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Thoughtful Skin Care Guidance&rdquo;</h3><p style="margin-bottom:10px">I appreciated the patient consultation and straightforward advice about my skin concerns at Aura’s Vibhuti Khand clinic.</p><span class="badge" style="margin:0">Rohan Mishra</span></div></div><div class="card glow-lazy"><div class="cb"><p style="color:var(--primary);font-weight:700">&#9733;&#9733;&#9733;&#9733;&#9733;</p><h3>&ldquo;Care That Felt Personal&rdquo;</h3><p style="margin-bottom:10px">From the first conversation to my dental visit, the staff were attentive and made each step feel easy to understand.</p><span class="badge" style="margin:0">Neha Agarwal</span></div></div>
       </div>
     </section>
     <section class="box glow-lazy">
